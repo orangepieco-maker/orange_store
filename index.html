@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4ee">
+  <meta name="description" content="냉장고 속 재료로 오늘 저녁 메뉴와 간단한 레시피를 추천받아 보세요.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>냉장고 한 끼 | 오늘 뭐 먹지?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="냉장고 한 끼 홈"><span class="brand-mark" aria-hidden="true">🍽</span><span>냉장고 한 끼</span></a>
+      <button class="install-button" id="installButton" hidden><span aria-hidden="true">＋</span> 앱 설치</button>
+      <span class="offline-pill" id="offlinePill" hidden>오프라인</span>
+    </header>
+    <main id="top">
+      <section class="intro">
+        <div class="intro-copy">
+          <p class="eyebrow"><span class="sun-icon" aria-hidden="true">✦</span> 오늘 저녁 고민, 여기서 끝!</p>
+          <h1>냉장고를 열면<br>저녁이 보여요<span class="period">.</span></h1>
+          <p class="intro-description">있는 재료를 적어 주세요. 오늘의 메뉴를 골라드릴게요.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><div class="plate"><div class="plate-food">🥗</div></div><span class="art-leaf">❧</span></div>
+      </section>
+      <section class="workspace" aria-label="재료와 메뉴 추천">
+        <div class="ingredients-panel panel">
+          <div class="section-heading"><div><span class="step">01</span><h2>냉장고 재료</h2></div><span class="tiny-label">가지고 있는 것</span></div>
+          <p class="helper">재료를 하나씩 추가해 주세요.</p>
+          <form id="ingredientForm" class="add-form">
+            <label class="sr-only" for="ingredientInput">재료 입력</label>
+            <input id="ingredientInput" type="text" placeholder="예: 계란, 양파, 두부" autocomplete="off" maxlength="20">
+            <button type="submit">추가 <span aria-hidden="true">＋</span></button>
+          </form>
+          <div class="quick-add"><span>빠른 추가</span><button type="button" class="quick-chip" data-ingredient="계란">계란 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="양파">양파 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="대파">대파 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="두부">두부 <b>＋</b></button></div>
+          <div class="ingredient-list" id="ingredientList" aria-live="polite"></div>
+          <div class="pantry-note"><span class="pantry-icon" aria-hidden="true">✿</span><span><strong>기본 양념</strong>은 집에 있다고 가정해요.<br><small>소금 · 후추 · 식용유 · 간장</small></span></div>
+          <button class="recommend-button" id="recommendButton"><span>오늘 메뉴 추천받기</span><span class="button-arrow" aria-hidden="true">→</span></button>
+          <p class="privacy-note">입력한 재료는 이 기기에만 저장돼요.</p>
+        </div>
+        <div class="results-panel" id="resultsPanel">
+          <div class="section-heading result-heading"><div><span class="step">02</span><h2>오늘의 추천</h2></div><button class="shuffle-button" id="shuffleButton" hidden>↻ 다시 추천</button></div>
+          <div class="empty-state" id="emptyState"><div class="empty-illustration"><div class="empty-plate">🍲</div><span class="float-dot dot-a">✦</span><span class="float-dot dot-b">✳</span></div><h3>오늘은 어떤 맛이 좋을까요?</h3><p>재료를 하나 이상 적고<br>추천 버튼을 눌러보세요.</p><span class="empty-caption">냉장고 속 재료가 근사한 한 끼가 돼요</span></div>
+          <div id="recipeResults" class="recipe-results" aria-live="polite"></div>
+        </div>
+      </section>
+      <footer><span>MADE FOR A GOOD DINNER</span><span>오늘도 맛있는 저녁 되세요 🍊</span></footer>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="app.js" defer></script>
+</body>
+</html>

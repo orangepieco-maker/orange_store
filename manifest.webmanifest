@@ -1,0 +1,15 @@
+{
+  "name": "냉장고 한 끼 - 오늘 뭐 먹지?",
+  "short_name": "냉장고 한 끼",
+  "description": "냉장고 속 재료로 오늘 저녁 메뉴와 간단한 레시피를 추천받아 보세요.",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f6f4ee",
+  "theme_color": "#f6f4ee",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

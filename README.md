@@ -1,14 +1,20 @@
-# 냉장고 한 끼
+# 냉장고 저녁 메뉴
 
-냉장고 재료를 입력하면 맞춤 저녁 메뉴와 간단한 조리법을 보여주는 설치형 PWA입니다. 입력한 재료는 브라우저의 로컬 저장소에 보관됩니다.
+냉장고·냉동실 재료를 넣으면 저녁 메뉴와 간단한 레시피를 추천해 주는 설치형 PWA입니다. 입력한 재료는 브라우저(이 기기)에만 저장됩니다.
 
-## 실행하기
+## 바로 쓰기 (아이폰)
 
-PWA 설치와 오프라인 기능을 사용하려면 `file://`로 열지 말고 localhost 또는 HTTPS에서 실행하세요.
+- 주소: https://orangepieco-maker.github.io/orange_store/
+- 사파리로 열고 **공유 → 홈 화면에 추가**를 누르면 앱처럼 아이콘이 생깁니다.
+- 한 번 열어 두면 비행기 모드에서도 화면과 추천 메뉴가 열립니다(오프라인 캐시).
 
-```powershell
-cd C:\Users\user\fridge-dinner-pwa
-py -m http.server 8000
-```
+## 파일
 
-브라우저에서 `http://localhost:8000`을 여세요. 지원 브라우저에서는 주소창이나 앱 내 설치 버튼으로 설치할 수 있습니다. 한 번 방문한 뒤에는 기본 화면과 메뉴 추천을 오프라인에서도 사용할 수 있습니다.
+- `index.html` — 앱 전체(화면·스크립트·스타일 인라인)
+- `manifest.webmanifest` — 앱 이름, 아이콘, 시작 주소
+- `sw.js` — 오프라인 캐시 서비스 워커
+- `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — 홈 화면 아이콘
+
+## 배포
+
+`main` 브랜치 루트가 GitHub Pages(Settings → Pages → Deploy from a branch: `main` / `/ (root)`)로 배포됩니다. 파일을 고쳐 `main`에 올리면 1분 안에 반영됩니다.

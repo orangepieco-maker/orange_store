@@ -1,59 +1,1964 @@
-<!doctype html>
-<html lang="ko">
+<!DOCTYPE html>
+<html lang="ko" data-wide>
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f4ee">
-  <meta name="description" content="냉장고 속 재료로 오늘 저녁 메뉴와 간단한 레시피를 추천받아 보세요.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <title>냉장고 한 끼 | 오늘 뭐 먹지?</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>냉장고 저녁 메뉴</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="냉장고 저녁">
+<meta name="theme-color" content="#D95338">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F2EBE1;
+    --bg-chip: #FFFFFF;
+    --text: #221D1A;
+    --text-muted: #70655C;
+    --border: #E5DDD2;
+    --accent: #D95338;
+    --accent-soft: #FDECE7;
+    --accent-text: #FFFFFF;
+    --green: #3B7A57;
+    --green-soft: #E8F3EC;
+    --amber: #B4690E;
+    --amber-soft: #FDF3E3;
+    --shadow: 0 2px 10px rgba(34, 29, 26, 0.06);
+    --radius: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #181512;
+      --bg-elevated: #241F1B;
+      --bg-subtle: #2E2722;
+      --bg-chip: #2A2420;
+      --text: #F4EFE9;
+      --text-muted: #A99E93;
+      --border: #3B332D;
+      --accent: #E86A50;
+      --accent-soft: #3D241E;
+      --accent-text: #FFFFFF;
+      --green: #6EB48B;
+      --green-soft: #1E3327;
+      --amber: #E4A44B;
+      --amber-soft: #362A18;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.5;
+    min-height: 100%;
+  }
+
+  body {
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .app-shell {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+
+  /* Header */
+  .hero {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 4px 16px;
+  }
+
+  .hero-title {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 26px;
+    font-weight: 400;
+    margin: 0 0 4px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hero-sub {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .reset-btn {
+    flex-shrink: 0;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .reset-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Layout grid on wide screens */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  @media (min-width: 760px) {
+    .main-grid {
+      grid-template-columns: 350px 1fr;
+      align-items: start;
+      gap: 24px;
+    }
+    .fridge-panel {
+      position: sticky;
+      top: 16px;
+    }
+  }
+
+  .panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    gap: 8px;
+  }
+
+  .panel-title {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .count-pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+
+  /* Custom ingredient input */
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .add-input {
+    flex: 1;
+    min-width: 0;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+
+  .add-input:focus {
+    border-color: var(--accent);
+  }
+
+  .add-btn {
+    flex-shrink: 0;
+    background: var(--text);
+    color: var(--bg-elevated);
+    border: none;
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* Ingredient categories */
+  .cat-block + .cat-block {
+    margin-top: 12px;
+  }
+
+  .cat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin: 0 0 7px;
+  }
+
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .ing-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-chip);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 13.5px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+  }
+
+  .ing-chip:active {
+    transform: scale(0.96);
+  }
+
+  .ing-chip.selected {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+    font-weight: 600;
+  }
+
+  .ing-chip .remove-x {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-left: 2px;
+  }
+
+  .pantry-note {
+    margin-top: 12px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--bg-subtle);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* Filter tabs */
+  .filter-strip {
+    display: flex;
+    gap: 7px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+
+  .filter-strip::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-tab {
+    flex-shrink: 0;
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .filter-tab.active {
+    background: var(--text);
+    color: var(--bg-elevated);
+    border-color: var(--text);
+  }
+
+  /* Recipe section */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 6px 2px 10px;
+  }
+
+  .section-title {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .section-badge {
+    font-family: Pretendard, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  .badge-green {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .badge-amber {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .recipe-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  @media (min-width: 560px) and (max-width: 759px) {
+    .recipe-list {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .recipe-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 15px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    font-family: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: transform 0.08s ease;
+  }
+
+  .recipe-card:active {
+    transform: scale(0.985);
+  }
+
+  .recipe-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .recipe-name-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .recipe-emoji {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .recipe-name {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .recipe-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .recipe-desc {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .recipe-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .tag-have {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .tag-miss {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .tag-fav {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .empty-state {
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 26px 18px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .prompt-card {
+    margin-top: 8px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .prompt-card p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .prompt-link {
+    flex-shrink: 0;
+    background: var(--accent);
+    color: var(--accent-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 10px;
+  }
+
+  /* Recipe detail modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 16, 13, 0.52);
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    padding: 0;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  @media (min-width: 640px) {
+    .modal-backdrop {
+      align-items: center;
+      padding: 20px;
+    }
+  }
+
+  .modal-sheet {
+    background: var(--bg-elevated);
+    color: var(--text);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    border-radius: 22px 22px 0 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 -6px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  @media (min-width: 640px) {
+    .modal-sheet {
+      border-radius: 22px;
+      max-height: 84vh;
+    }
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .modal-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .modal-title {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 21px;
+    font-weight: 400;
+    margin: 0;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    background: var(--bg-subtle);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .icon-btn.fav-on {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .modal-body {
+    padding: 16px 18px calc(24px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+  }
+
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .meta-pill {
+    background: var(--bg-subtle);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+
+  .sub-h {
+    font-size: 14px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+
+  .ing-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .ing-badge {
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+
+  .ing-badge.ok {
+    background: var(--green-soft);
+    color: var(--green);
+  }
+
+  .ing-badge.need {
+    background: var(--amber-soft);
+    color: var(--amber);
+  }
+
+  .seasoning-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13.5px;
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 14px;
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 12px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .tip-box {
+    margin-top: 14px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#top" aria-label="냉장고 한 끼 홈"><span class="brand-mark" aria-hidden="true">🍽</span><span>냉장고 한 끼</span></a>
-      <button class="install-button" id="installButton" hidden><span aria-hidden="true">＋</span> 앱 설치</button>
-      <span class="offline-pill" id="offlinePill" hidden>오프라인</span>
-    </header>
-    <main id="top">
-      <section class="intro">
-        <div class="intro-copy">
-          <p class="eyebrow"><span class="sun-icon" aria-hidden="true">✦</span> 오늘 저녁 고민, 여기서 끝!</p>
-          <h1>냉장고를 열면<br>저녁이 보여요<span class="period">.</span></h1>
-          <p class="intro-description">있는 재료를 적어 주세요. 오늘의 메뉴를 골라드릴게요.</p>
-        </div>
-        <div class="hero-art" aria-hidden="true"><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span><div class="plate"><div class="plate-food">🥗</div></div><span class="art-leaf">❧</span></div>
-      </section>
-      <section class="workspace" aria-label="재료와 메뉴 추천">
-        <div class="ingredients-panel panel">
-          <div class="section-heading"><div><span class="step">01</span><h2>냉장고 재료</h2></div><span class="tiny-label">가지고 있는 것</span></div>
-          <p class="helper">재료를 하나씩 추가해 주세요.</p>
-          <form id="ingredientForm" class="add-form">
-            <label class="sr-only" for="ingredientInput">재료 입력</label>
-            <input id="ingredientInput" type="text" placeholder="예: 계란, 양파, 두부" autocomplete="off" maxlength="20">
-            <button type="submit">추가 <span aria-hidden="true">＋</span></button>
-          </form>
-          <div class="quick-add"><span>빠른 추가</span><button type="button" class="quick-chip" data-ingredient="계란">계란 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="양파">양파 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="대파">대파 <b>＋</b></button><button type="button" class="quick-chip" data-ingredient="두부">두부 <b>＋</b></button></div>
-          <div class="ingredient-list" id="ingredientList" aria-live="polite"></div>
-          <div class="pantry-note"><span class="pantry-icon" aria-hidden="true">✿</span><span><strong>기본 양념</strong>은 집에 있다고 가정해요.<br><small>소금 · 후추 · 식용유 · 간장</small></span></div>
-          <button class="recommend-button" id="recommendButton"><span>오늘 메뉴 추천받기</span><span class="button-arrow" aria-hidden="true">→</span></button>
-          <p class="privacy-note">입력한 재료는 이 기기에만 저장돼요.</p>
-        </div>
-        <div class="results-panel" id="resultsPanel">
-          <div class="section-heading result-heading"><div><span class="step">02</span><h2>오늘의 추천</h2></div><button class="shuffle-button" id="shuffleButton" hidden>↻ 다시 추천</button></div>
-          <div class="empty-state" id="emptyState"><div class="empty-illustration"><div class="empty-plate">🍲</div><span class="float-dot dot-a">✦</span><span class="float-dot dot-b">✳</span></div><h3>오늘은 어떤 맛이 좋을까요?</h3><p>재료를 하나 이상 적고<br>추천 버튼을 눌러보세요.</p><span class="empty-caption">냉장고 속 재료가 근사한 한 끼가 돼요</span></div>
-          <div id="recipeResults" class="recipe-results" aria-live="polite"></div>
-        </div>
-      </section>
-      <footer><span>MADE FOR A GOOD DINNER</span><span>오늘도 맛있는 저녁 되세요 🍊</span></footer>
-    </main>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="app-shell">
+  <header class="hero">
+    <div>
+      <h1 class="hero-title">🍳 냉장고 저녁 메뉴</h1>
+      <p class="hero-sub">지금 있는 재료를 누르면 바로 만들 수 있는 메뉴와 레시피가 떠요</p>
+    </div>
+    <button type="button" class="reset-btn" id="resetBtn">재료 비우기</button>
+  </header>
+
+  <div class="main-grid">
+    <!-- Fridge Picker -->
+    <section class="panel fridge-panel" aria-label="냉장고 재료 선택">
+      <div class="panel-head">
+        <h2 class="panel-title">내 냉장고 재료</h2>
+        <span class="count-pill" id="selectedCount">0개 선택</span>
+      </div>
+
+      <form class="add-row" id="customForm">
+        <input class="add-input" id="customInput" type="text" placeholder="직접 추가 (예: 부추, 명란, 떡)" maxlength="20">
+        <button class="add-btn" type="submit">추가</button>
+      </form>
+
+      <div id="ingredientCategories"></div>
+
+      <div class="pantry-note">
+        간장·고추장·된장·마늘·식용유·참기름 같은 기본 양념과 쌀밥은 집에 있다고 보고 계산했어요.
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section aria-label="추천 저녁 메뉴">
+      <div class="filter-strip" id="filterStrip">
+        <button type="button" class="filter-tab active" data-filter="all">전체</button>
+        <button type="button" class="filter-tab" data-filter="quick">15분 이내</button>
+        <button type="button" class="filter-tab" data-filter="soup">국·찌개</button>
+        <button type="button" class="filter-tab" data-filter="stir">볶음·조림</button>
+        <button type="button" class="filter-tab" data-filter="bowl">한그릇·면</button>
+        <button type="button" class="filter-tab" data-filter="fav">즐겨찾기 ★</button>
+      </div>
+
+      <div id="resultsContainer"></div>
+
+      <div class="pantry-note" style="margin-top:8px;">
+        오프라인에서도 바로 열리는 냉장고 저녁 메뉴 PWA예요. 선택한 재료와 찜 목록은 이 기기에 자동 저장돼요.
+      </div>
+    </section>
   </div>
-  <script src="app.js" defer></script>
+</div>
+
+<!-- Recipe Detail Modal -->
+<div class="modal-backdrop" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title-wrap">
+        <span id="modalEmoji" style="font-size:26px;"></span>
+        <h2 class="modal-title" id="modalTitle"></h2>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="icon-btn" id="modalFavBtn">★ 찜</button>
+        <button type="button" class="icon-btn" id="modalCloseBtn">닫기</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const CATEGORIES = [
+    {
+      label: "채소",
+      items: ["대파", "양파", "감자", "애호박", "양배추", "콩나물", "버섯", "당근", "오이", "시금치", "무", "숙주"]
+    },
+    {
+      label: "고기 · 해물",
+      items: ["돼지고기", "소고기", "닭고기", "오징어", "참치캔", "햄·소시지"]
+    },
+    {
+      label: "냉장 기본 · 면",
+      items: ["달걀", "두부", "순두부", "김치", "어묵", "떡", "소면", "미역"]
+    },
+    {
+      label: "냉동 · 간편식",
+      items: ["용가리", "돈까스", "생선까스", "떡갈비", "고등어자반", "갈치구이", "냉동만두", "소시지·동그랑땡"]
+    }
+  ];
+
+  const DEFAULT_SELECTED = ["달걀", "대파", "양파", "김치"];
+
+  const RECIPES = [
+    {
+      id: "egg-rice",
+      name: "버터간장계란밥",
+      emoji: "🍳",
+      cat: "bowl",
+      time: 5,
+      level: "아주 쉬움",
+      servings: "1인분",
+      desc: "입맛 없을 때 5분 만에 뚝딱 비벼 먹는 한 그릇",
+      main: ["달걀"],
+      sub: ["대파"],
+      seasoning: "진간장 1.5큰술, 참기름(또는 버터) 1큰술, 깨 약간",
+      steps: [
+        "팬에 기름을 두르고 대파를 살짝 볶아 파기름을 낸 뒤 달걀을 반숙으로 부쳐요.",
+        "따뜻한 밥 위에 달걀프라이를 올리고 진간장 1.5큰술, 참기름(또는 버터)을 둘러요.",
+        "노른자를 톡 터뜨려 쓱쓱 비벼 먹어요."
+      ],
+      tip: "김가루나 김치를 곁들이면 훨씬 든든한 저녁이 돼요."
+    },
+    {
+      id: "egg-soup",
+      name: "폭신한 달걀국",
+      emoji: "🥣",
+      cat: "soup",
+      time: 10,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "속 편하고 따뜻하게 한 그릇 비우기 좋은 국",
+      main: ["달걀", "대파"],
+      sub: ["양파"],
+      seasoning: "물 600ml, 국간장 1큰술, 참치액(또는 멸치육수) 1큰술, 소금·후추 약간",
+      steps: [
+        "냄비에 물 600ml와 국간장·참치액을 넣고 끓여요(양파가 있으면 채 썰어 같이 넣어요).",
+        "달걀 2개를 잘 풀어 두고, 물이 팔팔 끓을 때 불을 중약불로 줄인 뒤 빙 둘러 부어요.",
+        "바로 젓지 말고 10초 기다렸다 송송 썬 대파와 후추를 넣어 마무리해요."
+      ],
+      tip: "달걀을 넣고 바로 저으면 국물이 탁해져요. 잠깐 기다렸다 한 번만 저어 주세요."
+    },
+    {
+      id: "kimchi-fried-rice",
+      name: "김치볶음밥",
+      emoji: "🥘",
+      cat: "bowl",
+      time: 12,
+      level: "쉬움",
+      servings: "1~2인분",
+      desc: "잘 익은 김치만 있으면 실패 없는 국민 저녁 메뉴",
+      main: ["김치", "달걀"],
+      sub: ["대파", "햄·소시지"],
+      seasoning: "설탕 0.5큰술, 진간장 1큰술, 고춧가루 0.5큰술, 참기름 1큰술",
+      steps: [
+        "팬에 식용유를 두르고 송송 썬 대파(햄이 있으면 함께)를 볶아 향을 내요.",
+        "잘게 썬 김치와 설탕 0.5큰술을 넣고 김치가 투명해질 때까지 볶아요.",
+        "불을 줄이고 가장자리에 진간장 1큰술을 태우듯 넣은 뒤 밥을 넣어 고루 볶아요.",
+        "참기름을 두르고 반숙 달걀프라이를 올려 내요."
+      ],
+      tip: "김치가 많이 시다면 설탕을 조금만 더 넣으면 감칠맛이 살아나요."
+    },
+    {
+      id: "tuna-kimchi-jjigae",
+      name: "참치김치찌개",
+      emoji: "🍲",
+      cat: "soup",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "고기 없이도 진하고 칼칼한 15분 김치찌개",
+      main: ["김치", "참치캔"],
+      sub: ["두부", "대파", "양파"],
+      seasoning: "물 500ml, 고춧가루 1큰술, 다진마늘 0.5큰술, 국간장(또는 참치액) 1큰술",
+      steps: [
+        "냄비에 참치캔 기름만 먼저 두르고 썬 김치를 2분간 달달 볶아요.",
+        "물 500ml와 고춧가루, 다진마늘을 넣고 7~8분간 푹 끓여요.",
+        "참치 살과 썬 두부·대파·양파를 넣고 3분 더 끓여 간을 맞춰요."
+      ],
+      tip: "참치 기름으로 김치를 먼저 볶으면 감칠맛이 훨씬 진해져요."
+    },
+    {
+      id: "pork-kimchi-jjigae",
+      name: "돼지고기 김치찌개",
+      emoji: "🍲",
+      cat: "soup",
+      time: 20,
+      level: "쉬움",
+      servings: "2~3인분",
+      desc: "구수하고 깊은 맛의 정석 저녁 찌개",
+      main: ["김치", "돼지고기"],
+      sub: ["두부", "대파", "양파"],
+      seasoning: "물(또는 쌀뜨물) 600ml, 고춧가루 1큰술, 다진마늘 1큰술, 국간장 1큰술, 설탕 0.5큰술",
+      steps: [
+        "냄비에 돼지고기를 먼저 볶아 기름이 나오면 썬 김치와 설탕을 넣고 함께 볶아요.",
+        "물 600ml, 고춧가루, 다진마늘을 넣고 중불에서 12분 이상 푹 끓여요.",
+        "국간장으로 간을 맞춘 뒤 두부와 대파를 올려 3분 더 끓여요."
+      ],
+      tip: "최소 10분 이상 끓여야 김치와 고기 맛이 국물에 잘 우러나요."
+    },
+    {
+      id: "doenjang-jjigae",
+      name: "집밥 된장찌개",
+      emoji: "🥘",
+      cat: "soup",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "채소와 두부만 있어도 구수한 저녁 한 끼",
+      main: ["두부", "애호박", "양파"],
+      sub: ["대파", "감자", "버섯"],
+      seasoning: "물 550ml, 된장 2큰술, 고춧가루 0.5큰술, 다진마늘 0.5큰술",
+      steps: [
+        "물 550ml에 된장 2큰술을 풀고 깍둑 썬 감자·양파를 먼저 넣어 5분 끓여요.",
+        "애호박, 두부, 다진마늘, 고춧가루를 넣고 5분 더 끓여요.",
+        "마지막에 송송 썬 대파를 넣고 한소끔 끓여 마무리해요."
+      ],
+      tip: "멸치육수나 참치액 반 큰술을 넣으면 식당처럼 구수해요."
+    },
+    {
+      id: "sundubu-jjigae",
+      name: "순두부찌개",
+      emoji: "🌶️",
+      cat: "soup",
+      time: 15,
+      level: "쉬움",
+      servings: "1~2인분",
+      desc: "부드러운 순두부에 달걀 톡, 따끈한 한 뚝배기",
+      main: ["순두부", "달걀", "대파"],
+      sub: ["양파", "돼지고기"],
+      seasoning: "식용유 1큰술, 고춧가루 1.5큰술, 진간장 1.5큰술, 다진마늘 0.5큰술, 물 250ml",
+      steps: [
+        "약불에 식용유·송송 썬 대파·고춧가루를 살짝 볶아 고추기름을 내요(타지 않게 주의).",
+        "물 250ml와 진간장, 다진마늘, 양파를 넣고 끓어오르면 순두부를 큼직하게 떠 넣어요.",
+        "4분 끓인 뒤 가운데 달걀을 1개 깨 넣고 불을 끄면 잔열로 먹기 좋게 익어요."
+      ],
+      tip: "순두부 자체에서 수분이 나오므로 물은 1컵(250ml) 정도만 잡으세요."
+    },
+    {
+      id: "budae-jjigae",
+      name: "초간단 부대찌개",
+      emoji: "🍲",
+      cat: "soup",
+      time: 18,
+      level: "쉬움",
+      servings: "2~3인분",
+      desc: "햄과 김치로 든든하게 끓이는 얼큰한 찌개",
+      main: ["햄·소시지", "김치", "양파"],
+      sub: ["두부", "대파"],
+      seasoning: "물 600ml, 고춧가루 1.5큰술, 진간장 1.5큰술, 다진마늘 1큰술, 고추장 0.5큰술",
+      steps: [
+        "전골냄비에 썬 김치, 어슷 썬 햄·소시지, 양파, 두부를 돌려 담아요.",
+        "양념(고춧가루·간장·마늘·고추장)을 가운데 올리고 물 600ml를 부어 끓여요.",
+        "팔팔 끓어 재료가 익으면 대파를 얹어 마무리해요."
+      ],
+      tip: "라면사리나 떡을 추가하면 바로 한 끼가 완성돼요."
+    },
+    {
+      id: "spam-mayo",
+      name: "햄달걀마요덮밥",
+      emoji: "🍛",
+      cat: "bowl",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "단짠 간장 양파에 노릇한 햄, 부드러운 스크램블까지",
+      main: ["햄·소시지", "달걀", "양파"],
+      sub: ["대파"],
+      seasoning: "진간장 2큰술, 설탕 1큰술, 물 2큰술, 마요네즈(있으면)",
+      steps: [
+        "햄은 먹기 좋게 썰어 노릇하게 굽고, 달걀은 스크램블 에그로 만들어 따로 덜어요.",
+        "같은 팬에 채 썬 양파와 간장·설탕·물을 넣고 양파가 투명해질 때까지 조려요.",
+        "밥 위에 양파조림, 스크램블, 햄을 올리고 마요네즈가 있으면 지그재그로 뿌려요."
+      ],
+      tip: "마요네즈가 없어도 간장 양파조림 덕분에 충분히 맛있어요."
+    },
+    {
+      id: "tofu-braised",
+      name: "매콤달콤 두부조림",
+      emoji: "🟨",
+      cat: "stir",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "노릇하게 부친 두부에 양념이 쏙 배어 밥도둑 반찬",
+      main: ["두부", "대파"],
+      sub: ["양파"],
+      seasoning: "진간장 3큰술, 고춧가루 1큰술, 설탕 0.5큰술, 다진마늘 0.5큰술, 물 100ml, 참기름",
+      steps: [
+        "두부는 도톰하게 썰어 소금을 살짝 뿌린 뒤 팬에 앞뒤로 노릇하게 구워요.",
+        "양념장(간장·고춧가루·설탕·마늘·물)과 썬 양파·대파를 섞어 두부 위에 끼얹어요.",
+        "중약불에서 국물이 자작해질 때까지 4~5분 졸인 뒤 참기름으로 마무리해요."
+      ],
+      tip: "두부를 먼저 노릇하게 부쳐야 조리는 동안 부서지지 않아요."
+    },
+    {
+      id: "tofu-kimchi",
+      name: "두부김치",
+      emoji: "🥢",
+      cat: "stir",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "따뜻한 두부에 달달 볶은 김치, 저녁 반찬 겸 안주",
+      main: ["두부", "김치"],
+      sub: ["돼지고기", "대파", "양파"],
+      seasoning: "설탕 1큰술, 고춧가루 0.5큰술, 진간장 0.5큰술, 참기름 1큰술",
+      steps: [
+        "두부는 끓는 물에 3분 정도 데쳐 물기를 빼고 먹기 좋게 썰어요.",
+        "팬에 기름을 두르고 돼지고기(없으면 생략)와 김치를 볶다가 설탕·고춧가루·간장을 넣어요.",
+        "양파·대파를 넣고 한 번 더 볶아 참기름을 두른 뒤 두부 옆에 담아내요."
+      ],
+      tip: "두부는 전자레인지에 1분 30초 돌려 데워도 간편해요."
+    },
+    {
+      id: "jeyuk",
+      name: "단짠 매콤 제육볶음",
+      emoji: "🥩",
+      cat: "stir",
+      time: 18,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "양파·대파와 볶아내 밥 한 공기 뚝딱 비우는 메인 요리",
+      main: ["돼지고기", "양파", "대파"],
+      sub: ["양배추", "당근"],
+      seasoning: "고추장 2큰술, 고춧가루 1큰술, 진간장 2큰술, 설탕 1.5큰술, 다진마늘 1큰술, 후추",
+      steps: [
+        "돼지고기에 양념을 모두 넣고 조물조물 버무려 10분간 재워 둬요.",
+        "달군 팬에 고기를 먼저 볶다가 절반쯤 익으면 채 썬 양파·양배추를 넣어요.",
+        "채소가 숨이 죽고 양념이 윤기 나게 볶아지면 어슷 썬 대파를 넣어 마무리해요."
+      ],
+      tip: "물을 넣지 않고 양파에서 나오는 수분으로 볶아야 불맛이 살아나요."
+    },
+    {
+      id: "pork-bean-sprout",
+      name: "아삭 대패삼겹 숙주볶음",
+      emoji: "🥬",
+      cat: "stir",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "센 불에 3분 휘리릭 볶아내는 아삭한 고기 반찬",
+      main: ["돼지고기", "숙주", "대파"],
+      sub: ["양파"],
+      seasoning: "굴소스(또는 진간장) 2큰술, 다진마늘 0.5큰술, 설탕 0.5큰술, 후추 톡톡",
+      steps: [
+        "팬에 돼지고기를 먼저 바짝 구워 기름을 빼내요(기름이 너무 많으면 키친타월로 닦아요).",
+        "다진마늘과 양파·대파를 넣어 향을 낸 뒤, 씻은 숙주를 수북이 올려요.",
+        "양념을 뿌리고 센 불에서 1~2분만 재빠르게 뒤적여 아삭하게 마무리해요."
+      ],
+      tip: "숙주는 숨이 금방 죽으니 1~2분 안에 불을 꺼야 아삭해요."
+    },
+    {
+      id: "kongbul",
+      name: "매콤 콩나물불고기",
+      emoji: "🔥",
+      cat: "stir",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "아삭한 콩나물과 매콤한 돼지고기의 조합",
+      main: ["돼지고기", "콩나물", "양파"],
+      sub: ["대파", "양배추"],
+      seasoning: "고추장 2큰술, 고춧가루 1.5큰술, 진간장 2큰술, 설탕 1.5큰술, 다진마늘 1큰술",
+      steps: [
+        "넓은 팬 바닥에 씻은 콩나물을 깔고 그 위에 썬 양파와 돼지고기를 올려요.",
+        "섞어 둔 양념장을 위에 얹고 뚜껑을 덮어 중불에서 6~7분 익혀요.",
+        "콩나물에서 채수가 나오면 뚜껑을 열고 대파를 넣어 센 불에서 골고루 섞어요."
+      ],
+      tip: "남은 양념에 밥과 김가루를 넣어 볶아 먹으면 최고예요."
+    },
+    {
+      id: "beef-bulgogi",
+      name: "달달한 소불고기",
+      emoji: "🥩",
+      cat: "stir",
+      time: 18,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "부드럽고 달콤해 온 가족이 좋아하는 저녁 메뉴",
+      main: ["소고기", "양파"],
+      sub: ["대파", "버섯", "당근"],
+      seasoning: "진간장 4큰술, 설탕 2큰술, 다진마늘 1큰술, 참기름 1큰술, 후추 약간",
+      steps: [
+        "소고기에 양념을 버무리고 채 썬 양파·버섯·당근을 함께 섞어 10분 재워요.",
+        "팬을 달군 뒤 재운 고기와 채소를 넣고 중강불에서 국물이 자작할 때까지 볶아요.",
+        "마지막에 어슷 썬 대파를 넣어 한 번 더 뒤적여 완성해요."
+      ],
+      tip: "배음료나 양파즙이 있다면 2~3큰술 넣으면 고기가 훨씬 연해져요."
+    },
+    {
+      id: "squid-stir",
+      name: "매콤 오징어볶음",
+      emoji: "🦑",
+      cat: "stir",
+      time: 15,
+      level: "보통",
+      servings: "2인분",
+      desc: "탱글탱글한 오징어에 채소가 어우러진 밥도둑",
+      main: ["오징어", "양파", "대파"],
+      sub: ["양배추", "당근"],
+      seasoning: "고추장 1.5큰술, 고춧가루 1.5큰술, 진간장 2큰술, 설탕 1.5큰술, 다진마늘 1큰술",
+      steps: [
+        "오징어는 먹기 좋게 썰고, 양파·양배추·당근은 굵게 채 썰어요.",
+        "기름 두른 팬에 대파와 채소를 먼저 1분간 볶다가 오징어와 양념장을 넣어요.",
+        "센 불에서 3~4분 빠르게 볶아 오징어가 탱글할 때 불을 꺼요."
+      ],
+      tip: "오래 볶으면 물이 많이 생기고 오징어가 질겨지니 센 불로 짧게 볶으세요."
+    },
+    {
+      id: "dakgalbi",
+      name: "집밥 닭갈비",
+      emoji: "🍗",
+      cat: "stir",
+      time: 25,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "양배추와 고구마/감자를 곁들이는 푸짐한 한 팬 요리",
+      main: ["닭고기", "양배추", "양파"],
+      sub: ["감자", "떡", "대파"],
+      seasoning: "고추장 2큰술, 고춧가루 1.5큰술, 진간장 2.5큰술, 설탕 1.5큰술, 다진마늘 1큰술, 카레가루 0.5큰술(선택)",
+      steps: [
+        "한입 크기로 썬 닭고기를 양념에 10분 재워 둬요.",
+        "팬에 기름을 살짝 두르고 닭고기와 얇게 썬 감자를 먼저 중불에 5분 볶아요.",
+        "큼직하게 썬 양배추·양파·떡을 넣고 물 3큰술을 부어 뚜껑 덮고 7~8분 익혀요."
+      ],
+      tip: "카레가루를 반 스푼만 넣으면 닭 잡내가 사라지고 풍미가 확 살아나요."
+    },
+    {
+      id: "eomuk-tang",
+      name: "뜨끈한 어묵탕",
+      emoji: "🍢",
+      cat: "soup",
+      time: 15,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "시원한 무 국물에 쫄깃한 어묵이 어우러지는 저녁 국",
+      main: ["어묵", "대파"],
+      sub: ["무", "양파"],
+      seasoning: "물 700ml, 국간장 1.5큰술, 진간장 1큰술, 참치액(또는 육수팩) 1큰술, 다진마늘 0.5큰술, 후추",
+      steps: [
+        "나박 썬 무와 양파를 물 700ml에 넣고 7분간 끓여 시원한 육수를 내요.",
+        "어묵을 먹기 좋게 썰어 넣고 국간장·진간장·마늘로 간을 맞춰 5분 더 끓여요.",
+        "대파와 후추를 뿌려 따끈할 때 내요."
+      ],
+      tip: "청양고추 1개를 어슷 썰어 넣으면 칼칼하고 깔끔한 맛이 나요."
+    },
+    {
+      id: "eomuk-bokkeum",
+      name: "간장·매콤 어묵볶음",
+      emoji: "🥢",
+      cat: "stir",
+      time: 10,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "10분 만에 만드는 쫄깃하고 달짝지근한 반찬",
+      main: ["어묵", "양파"],
+      sub: ["대파", "당근"],
+      seasoning: "진간장 2큰술, 올리고당(또는 설탕) 1.5큰술, 다진마늘 0.5큰술, 식용유, 참기름(매콤하게 원하면 고춧가루 1큰술)",
+      steps: [
+        "어묵은 한입 크기로 썰어 끓는 물을 한 번 부어 기름기를 빼면 더 깔끔해요.",
+        "팬에 식용유를 두르고 채 썬 양파·당근을 볶다가 어묵을 넣고 2분 볶아요.",
+        "불을 줄이고 간장·설탕·마늘을 넣어 버무린 뒤 대파와 참기름으로 마무리해요."
+      ],
+      tip: "어묵이 너무 딱딱하다면 물 2큰술을 넣고 촉촉하게 볶아 보세요."
+    },
+    {
+      id: "potato-stir",
+      name: "포슬 햄 감자채볶음",
+      emoji: "🥔",
+      cat: "stir",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "감자와 양파, 햄이 들어가면 누구나 좋아하는 밑반찬",
+      main: ["감자", "양파"],
+      sub: ["햄·소시지", "당근"],
+      seasoning: "식용유 2큰술, 소금 0.5작은술, 후추 약간",
+      steps: [
+        "감자는 가늘게 채 썰어 찬물에 5분 담가 전분기를 빼고 물기를 닦아요.",
+        "팬에 기름을 두르고 감자·양파·채 썬 햄을 넣어 중불에서 4~5분 볶아요.",
+        "감자가 투명해지면 소금과 후추로 간을 맞춰요."
+      ],
+      tip: "전분기를 빼야 감자채가 팬에 들러붙거나 부서지지 않아요."
+    },
+    {
+      id: "zucchini-stir",
+      name: "담백한 애호박볶음",
+      emoji: "🥒",
+      cat: "stir",
+      time: 10,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "달큰하고 부드러워 밥에 비벼 먹어도 좋은 채소 반찬",
+      main: ["애호박", "양파"],
+      sub: ["대파"],
+      seasoning: "식용유 1큰술, 새우젓(또는 소금·국간장) 0.5~1큰술, 다진마늘 0.5큰술, 참기름",
+      steps: [
+        "애호박은 반달 모양으로, 양파는 채 썰어 준비해요.",
+        "팬에 기름과 다진마늘을 볶다 애호박·양파를 넣고 물 2큰술을 둘러 익혀요.",
+        "애호박이 반투명해지면 새우젓(또는 소금)과 참기름으로 마무리해요."
+      ],
+      tip: "고춧가루를 약간 뿌리면 색감도 좋고 칼칼해요."
+    },
+    {
+      id: "kongnamul-soup",
+      name: "시원한 콩나물국",
+      emoji: "🥣",
+      cat: "soup",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "맑고 개운해서 어떤 반찬과도 잘 어울리는 국",
+      main: ["콩나물", "대파"],
+      sub: [],
+      seasoning: "물 700ml, 국간장 1큰술, 소금 0.5큰술, 다진마늘 0.5큰술",
+      steps: [
+        "냄비에 물 700ml와 다진마늘, 씻은 콩나물을 넣고 뚜껑을 닫아 끓여요.",
+        "물이 끓기 시작하고 4~5분 뒤 뚜껑을 열어 국간장과 소금으로 간을 맞춰요.",
+        "어슷 썬 대파를 넣어 한소끔만 더 끓여요."
+      ],
+      tip: "뚜껑을 처음부터 닫고 끓이거나 아예 열고 끓여야 비린내가 나지 않아요."
+    },
+    {
+      id: "seaweed-soup",
+      name: "진한 소고기 미역국",
+      emoji: "🥣",
+      cat: "soup",
+      time: 25,
+      level: "쉬움",
+      servings: "2~3인분",
+      desc: "들기름이나 참기름에 볶아 깊게 끓이는 따뜻한 국",
+      main: ["미역", "소고기"],
+      sub: [],
+      seasoning: "물 900ml, 참기름 1.5큰술, 국간장 2큰술, 다진마늘 0.5큰술, 소금 약간",
+      steps: [
+        "마른 미역을 찬물에 15분 불린 뒤 물기를 꼭 짜고 먹기 좋게 잘라요.",
+        "냄비에 참기름을 두르고 소고기와 불린 미역, 국간장 1큰술을 넣어 3분 볶아요.",
+        "물 900ml와 다진마늘을 넣고 15분 이상 푹 끓인 뒤 부족한 간은 소금으로 맞춰요."
+      ],
+      tip: "소고기가 없으면 참치캔을 넣어 참치미역국으로 끓여도 맛있어요."
+    },
+    {
+      id: "tuna-seaweed-soup",
+      name: "참치 미역국",
+      emoji: "🥣",
+      cat: "soup",
+      time: 15,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "소고기 없이도 감칠맛 넘치는 15분 미역국",
+      main: ["미역", "참치캔"],
+      sub: [],
+      seasoning: "물 800ml, 참기름 1큰술, 국간장 2큰술, 다진마늘 0.5큰술",
+      steps: [
+        "불린 미역을 참기름 1큰술과 국간장 1큰술을 넣고 달달 볶아요.",
+        "물 800ml와 기름 뺀 참치캔을 넣고 10분간 끓여요.",
+        "다진마늘과 남은 국간장으로 간을 맞춰 마무리해요."
+      ],
+      tip: "참치캔 기름을 살짝만 같이 넣어도 고소함이 배가 돼요."
+    },
+    {
+      id: "bibim-noodle",
+      name: "새콤달콤 김치비빔국수",
+      emoji: "🍜",
+      cat: "bowl",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "밥 하기 귀찮은 날 입맛 살리는 매콤한 비빔면",
+      main: ["소면", "김치"],
+      sub: ["오이", "달걀"],
+      seasoning: "고추장 1.5큰술, 식초 1.5큰술, 설탕 1.5큰술, 진간장 0.5큰술, 참기름 1큰술",
+      steps: [
+        "끓는 물에 소면을 3분 30초 삶아 찬물에 비벼 씻은 뒤 물기를 꼭 짜요.",
+        "잘게 썬 김치에 양념(고추장·식초·설탕·간장·참기름)을 넣고 조물조물 섞어요.",
+        "면과 김치 양념을 버무리고 채 썬 오이·삶은 달걀을 얹어 내요."
+      ],
+      tip: "면 물기를 꽉 짜야 양념이 겉돌지 않고 진하게 묻어요."
+    },
+    {
+      id: "janchi-noodle",
+      name: "따끈한 잔치국수",
+      emoji: "🍜",
+      cat: "bowl",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "호로록 넘기기 좋은 부드러운 멸치·간장 국수",
+      main: ["소면", "애호박", "달걀"],
+      sub: ["대파", "당근"],
+      seasoning: "물 800ml, 국간장 2큰술, 참치액(또는 멸치다시) 1큰술, 진간장·고춧가루(양념장)",
+      steps: [
+        "물 800ml에 국간장·참치액을 넣고 채 썬 애호박·당근을 3분 끓여 육수를 만들어요.",
+        "다른 냄비에 소면을 삶아 찬물에 헹궈 그릇에 담아요.",
+        "달걀 지단이나 푼 달걀을 육수에 올리고 그릇에 부어 대파와 양념장을 곁들여요."
+      ],
+      tip: "삶은 면을 찬물에 헹군 뒤 뜨거운 육수로 한 번 토렴하면 더 따뜻해요."
+    },
+    {
+      id: "tteokbokki",
+      name: "추억의 떡볶이",
+      emoji: "🌶️",
+      cat: "bowl",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "어묵과 대파가 들어가면 밖에서 사 먹는 맛 그대로",
+      main: ["떡", "어묵", "대파"],
+      sub: ["양배추", "달걀"],
+      seasoning: "물 400ml, 고추장 2큰술, 설탕 2큰술, 진간장 1큰술, 고춧가루 1큰술",
+      steps: [
+        "냄비에 물 400ml와 양념(고추장·설탕·간장·고춧가루)을 풀고 끓여요.",
+        "물에 헹군 떡과 썬 어묵, 양배추를 넣고 중불에서 6~7분 저어가며 졸여요.",
+        "국물이 걸쭉해지면 큼직하게 썬 대파를 넣어 1분 더 끓여요."
+      ],
+      tip: "대파를 넉넉히 넣어야 자연스러운 단맛이 살아나요."
+    },
+    {
+      id: "curry",
+      name: "든든한 집밥 카레라이스",
+      emoji: "🍛",
+      cat: "bowl",
+      time: 20,
+      level: "쉬움",
+      servings: "3인분",
+      desc: "한 번 끓여 두면 저녁과 다음 날까지 거뜬한 한 그릇",
+      main: ["감자", "양파", "당근"],
+      sub: ["돼지고기", "닭고기", "햄·소시지"],
+      seasoning: "물 600ml, 고형/분말 카레 4인분 기준, 식용유 1큰술",
+      steps: [
+        "감자·당근·양파와 고기(또는 햄)를 깍둑 썰어 기름 두른 냄비에 볶아요.",
+        "양파가 투명해지면 물 600ml를 붓고 감자가 익을 때까지 10분 끓여요.",
+        "불을 약하게 줄이고 카레를 풀어 넣은 뒤 걸쭉해질 때까지 3분 저어 밥에 얹어요."
+      ],
+      tip: "양파를 넉넉히 오래 볶을수록 카레가 깊고 달콤해져요."
+    },
+    {
+      id: "mushroom-rice",
+      name: "고소 버섯달걀덮밥",
+      emoji: "🍄",
+      cat: "bowl",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "버섯의 쫄깃함과 부드러운 달걀이 어우러진 12분 덮밥",
+      main: ["버섯", "양파", "달걀"],
+      sub: ["대파"],
+      seasoning: "진간장 2큰술, 설탕 0.5큰술, 굴소스 0.5큰술(생략 가능), 물 100ml, 후추",
+      steps: [
+        "팬에 채 썬 양파와 먹기 좋게 찢은 버섯을 볶다가 물과 간장·설탕을 넣어 끓여요.",
+        "국물이 바글바글 끓으면 대충 풀어 둔 달걀 2개를 빙 둘러 부어요.",
+        "달걀이 70% 정도 반숙으로 익으면 불을 끄고 따뜻한 밥 위에 그대로 얹어요."
+      ],
+      tip: "달걀을 너무 오래 익히지 않고 촉촉할 때 얹어야 부드러워요."
+    },
+    {
+      id: "spinach-soup",
+      name: "달큰 시금치된장국",
+      emoji: "🥬",
+      cat: "soup",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "시금치의 단맛이 우러나 속이 편안한 저녁 국",
+      main: ["시금치", "대파"],
+      sub: ["두부", "양파"],
+      seasoning: "물 600ml, 된장 1.5큰술, 국간장 0.5큰술, 다진마늘 0.5큰술",
+      steps: [
+        "물 600ml에 된장 1.5큰술을 풀고 다진마늘을 넣어 팔팔 끓여요.",
+        "다듬어 씻은 시금치와 두부를 넣고 3분 정도만 가볍게 끓여요.",
+        "대파를 넣고 국간장으로 모자란 간을 맞춰 마무리해요."
+      ],
+      tip: "시금치는 너무 오래 끓이면 색이 죽으니 3분 내외가 딱 좋아요."
+    },
+    {
+      id: "kimchi-jeon",
+      name: "바삭 김치전",
+      emoji: "🥞",
+      cat: "stir",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "비 오는 날이나 저녁 출출할 때 바삭하게 부쳐 먹는 전",
+      main: ["김치", "양파"],
+      sub: ["오징어", "대파", "달걀"],
+      seasoning: "부침가루(또는 밀가루) 1컵, 찬물 0.8컵, 설탕 0.5큰술, 식용유 넉넉히",
+      steps: [
+        "잘게 썬 김치와 채 썬 양파(오징어 있으면 함께)에 부침가루·찬물·설탕을 넣고 섞어요.",
+        "달군 팬에 식용유를 넉넉히 두르고 반죽을 얇게 펴서 중강불로 부쳐요.",
+        "가장자리가 바삭하게 노릇해지면 뒤집어 2분 더 구워 내요."
+      ],
+      tip: "반죽에 얼음물이나 찬물을 쓰고 얇게 펴 부치면 훨씬 바삭해요."
+    },
+    {
+      id: "mapo-tofu",
+      name: "한국식 마파두부덮밥",
+      emoji: "🍚",
+      cat: "bowl",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "고추장과 된장으로 만드는 감칠맛 마파두부",
+      main: ["두부", "돼지고기", "대파"],
+      sub: ["양파"],
+      seasoning: "고추장 1.5큰술, 된장 0.5큰술, 진간장 1큰술, 설탕 0.5큰술, 다진마늘 0.5큰술, 물 200ml, 전분물(선택)",
+      steps: [
+        "팬에 파기름을 내고 다진 돼지고기(또는 썬 고기)와 양파를 볶아요.",
+        "고추장·된장·간장·설탕·마늘을 넣어 1분 볶다가 물 200ml와 깍둑 썬 두부를 넣어요.",
+        "3~4분 끓이다 전분물(없으면 생략 가능)로 농도를 맞추고 밥 위에 올려요."
+      ],
+      tip: "전분물이 없어도 국물을 조금 더 졸이면 밥에 비벼 먹기 좋아요."
+    },
+    {
+      id: "yonggari-mayo",
+      name: "용가리 치킨마요덮밥",
+      emoji: "🦕",
+      cat: "bowl",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "바삭한 용가리 치킨에 간장 양념과 보들보들 달걀을 얹은 한 그릇",
+      main: ["용가리", "달걀"],
+      sub: ["양파", "대파"],
+      seasoning: "진간장 2큰술, 설탕 1큰술, 물 2큰술, 마요네즈(있으면)",
+      steps: [
+        "용가리는 에어프라이어(180도 8~10분)나 팬에 노릇하게 구워 한입 크기로 썰어요.",
+        "팬에 채 썬 양파와 간장·설탕·물을 넣어 양파가 투명해질 때까지 조리고, 달걀은 스크램블로 만들어요.",
+        "밥 위에 스크램블·양파조림·용가리를 올리고 마요네즈를 뿌려 비벼 먹어요."
+      ],
+      tip: "간장 양념이 밥에 스며들어 용가리가 훨씬 감칠맛 나요."
+    },
+    {
+      id: "yonggari-gangjeong",
+      name: "용가리 달콤간장강정",
+      emoji: "🍗",
+      cat: "stir",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "냉동 용가리를 바삭하게 구워 달짝지근한 강정 소스에 쓱 버무린 반찬",
+      main: ["용가리"],
+      sub: ["대파"],
+      seasoning: "진간장 1.5큰술, 올리고당(또는 설탕) 2큰술, 케첩 0.5큰술, 다진마늘 0.5큰술, 물 2큰술",
+      steps: [
+        "용가리는 에어프라이어 또는 팬에 기름을 살짝 둘러 바삭하게 구워요.",
+        "팬에 양념 재료를 모두 넣고 바글바글 끓여 거품이 올라오면 불을 약하게 줄여요.",
+        "구운 용가리를 넣고 재빠르게 버무려 윤기가 돌면 대파나 깨를 뿌려 내요."
+      ],
+      tip: "양념에 넣고 오래 볶으면 눅눅해지니 불을 끈 상태에서 버무리듯 코팅하세요."
+    },
+    {
+      id: "donkatsu-nabe",
+      name: "김치돈까스나베",
+      emoji: "🍲",
+      cat: "soup",
+      time: 15,
+      level: "쉬움",
+      servings: "1~2인분",
+      desc: "따끈한 김치 국물에 바삭한 돈까스와 달걀을 올려 먹는 한 냄비",
+      main: ["돈까스", "김치", "양파"],
+      sub: ["달걀", "대파"],
+      seasoning: "물 300ml, 진간장 1.5큰술, 설탕 0.5큰술, 고춧가루 0.5큰술, 참치액(또는 육수) 1큰술",
+      steps: [
+        "냉동 돈까스는 팬이나 에어프라이어에 바삭하게 구워 먹기 좋게 썰어 둬요.",
+        "작은 전골냄비에 물 300ml와 썬 김치·양파, 양념을 넣고 5분간 끓여요.",
+        "썬 돈까스를 위에 올리고 푼 달걀을 가장자리에 둘러 1~2분만 뚜껑 덮어 익혀요."
+      ],
+      tip: "돈까스를 넣고 너무 오래 끓이지 않아야 겉은 촉촉하고 바삭함이 남아 있어요."
+    },
+    {
+      id: "donkatsu-plate",
+      name: "수제소스 바삭 돈까스 정식",
+      emoji: "🍽️",
+      cat: "stir",
+      time: 15,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "시판 소스 없어도 3분 만에 만드는 경양식 소스로 즐기는 돈까스",
+      main: ["돈까스"],
+      sub: ["양배추"],
+      seasoning: "케첩 3큰술, 진간장 1.5큰술, 설탕 1.5큰술, 식초 1큰술, 물 3큰술, 버터(또는 식용유) 0.5큰술",
+      steps: [
+        "냉동 돈까스는 에어프라이어(180도 앞뒤 12~14분, 기름 살짝 스프레이) 또는 팬에 중약불로 구워요.",
+        "작은 냄비에 소스 재료를 섞어 약불에서 2~3분 저어가며 걸쭉하게 끓여요.",
+        "채 썬 양배추와 밥을 곁들이고 따뜻한 소스를 부어 내요."
+      ],
+      tip: "에어프라이어에 굽기 전 돈까스 표면에 식용유를 살짝 바르면 튀긴 것처럼 바삭해요."
+    },
+    {
+      id: "fish-katsu-tartar",
+      name: "바삭 생선까스 & 집밥 타르타르",
+      emoji: "🐟",
+      cat: "stir",
+      time: 15,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "달걀·양파로 금방 만드는 상큼한 타르타르 소스를 곁들인 생선까스",
+      main: ["생선까스"],
+      sub: ["달걀", "양파", "양배추"],
+      seasoning: "마요네즈 3큰술, 설탕 0.5큰술, 식초(또는 레몬즙) 1큰술, 후추 약간",
+      steps: [
+        "냉동 생선까스는 에어프라이어(180도 12분)나 팬에 중약불로 노릇하게 구워요.",
+        "삶은 달걀(있으면)을 으깨고 곱게 다진 양파와 마요네즈·설탕·식초·후추를 섞어 타르타르 소스를 만들어요.",
+        "채 썬 양배추와 함께 접시에 담고 소스를 듬뿍 얹어 먹어요."
+      ],
+      tip: "다진 양파는 찬물에 5분 담갔다가 물기를 꼭 짜면 매운맛이 빠져 훨씬 맛있어요."
+    },
+    {
+      id: "tteokgalbi-bowl",
+      name: "떡갈비 양파덮밥",
+      emoji: "🍖",
+      cat: "bowl",
+      time: 12,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "육즙 가득한 떡갈비에 달큰한 양파볶음을 곁들이는 한 그릇",
+      main: ["떡갈비", "양파"],
+      sub: ["대파", "달걀"],
+      seasoning: "진간장 1.5큰술, 설탕 0.5큰술, 물 2큰술, 후추 약간",
+      steps: [
+        "냉동 떡갈비는 팬에 약불~중약불로 뚜껑을 덮어 앞뒤로 속까지 촉촉하게 구워요.",
+        "떡갈비를 꺼낸 팬에 채 썬 양파와 간장·설탕·물을 넣고 나른해질 때까지 볶아요.",
+        "따뜻한 밥 위에 양파볶음과 먹기 좋게 썬 떡갈비, 반숙 달걀을 올려 마무리해요."
+      ],
+      tip: "떡갈비는 해동 없이 구울 때 약불에 뚜껑을 덮고 구워야 겉만 타지 않아요."
+    },
+    {
+      id: "mackerel-grill",
+      name: "겉바속촉 고등어자반 구이",
+      emoji: "🐟",
+      cat: "stir",
+      time: 15,
+      level: "아주 쉬움",
+      servings: "2인분",
+      desc: "종이호일 한 장으로 냄새와 기름 튐을 줄이는 바삭한 자반 구이",
+      main: ["고등어자반"],
+      sub: ["대파", "무"],
+      seasoning: "식용유 1큰술, 맛술(또는 청주) 1큰술, 후추 약간",
+      steps: [
+        "냉동 고등어자반은 해동 후 키친타월로 물기를 닦고 맛술을 살짝 발라 5분 둬요.",
+        "팬에 종이호일을 깔고 식용유를 살짝 두른 뒤, 살 쪽을 먼저 중불에서 4분 구워요.",
+        "뒤집어서 껍질 쪽을 3~4분 더 바삭하게 구워 접시에 담아내요."
+      ],
+      tip: "고등어자반은 이미 소금 간이 되어 있으니 추가 소금은 뿌리지 않아도 돼요."
+    },
+    {
+      id: "mackerel-radish",
+      name: "얼큰 고등어자반 무조림",
+      emoji: "🥘",
+      cat: "stir",
+      time: 22,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "달큰하게 익은 무에 칼칼한 양념이 밴 밥도둑 조림",
+      main: ["고등어자반", "무"],
+      sub: ["양파", "대파"],
+      seasoning: "물 350ml, 고춧가루 2큰술, 진간장 1.5큰술, 고추장 0.5큰술, 설탕 1큰술, 다진마늘 1큰술",
+      steps: [
+        "무는 1.5cm 두께 반달 모양으로 썰어 냄비 바닥에 깔고 물 350ml와 양념 절반을 넣어 7분 먼저 끓여요.",
+        "무가 반쯤 투명해지면 고등어자반과 양파, 남은 양념을 올리고 국물을 끼얹어 가며 10분 조려요.",
+        "마지막에 어슷 썬 대파를 올려 2분 더 끓여 마무리해요."
+      ],
+      tip: "자반고등어는 짭짤하므로 생물 고등어보다 간장 양을 절반 정도로 줄여 잡는 게 포인트예요."
+    },
+    {
+      id: "hairtail-grill",
+      name: "노릇노릇 갈치구이",
+      emoji: "🐟",
+      cat: "stir",
+      time: 15,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "살이 부서지지 않고 겉은 바삭, 속은 보드라운 집밥 갈치구이",
+      main: ["갈치구이"],
+      sub: ["대파"],
+      seasoning: "식용유 2큰술, 소금 약간(간이 안 된 경우), 부침가루(또는 밀가루) 1큰술",
+      steps: [
+        "해동한 갈치는 키친타월로 물기를 꼼꼼히 닦고 칼집을 한두 번 넣어요.",
+        "부침가루를 아주 얇게 톡톡 묻히면 팬에 들러붙지 않고 바삭하게 구워져요.",
+        "중불로 달군 팬에 기름을 두르고 앞뒤 각 4분씩 너무 자주 뒤집지 말고 노릇하게 구워요."
+      ],
+      tip: "갈치는 살이 연해서 한쪽 면이 완전히 노릇해진 뒤 한 번만 뒤집어야 부서지지 않아요."
+    },
+    {
+      id: "hairtail-radish",
+      name: "칼칼 감자·무 갈치조림",
+      emoji: "🥘",
+      cat: "stir",
+      time: 22,
+      level: "쉬움",
+      servings: "2인분",
+      desc: "포슬포슬한 무·감자와 야들야들한 갈치가 어우러지는 저녁 메인",
+      main: ["갈치구이", "무"],
+      sub: ["감자", "양파", "대파"],
+      seasoning: "물 350ml, 진간장 3큰술, 고춧가루 2큰술, 설탕 1큰술, 다진마늘 1큰술, 고추장 0.5큰술",
+      steps: [
+        "냄비 바닥에 납작하게 썬 무(감자가 있으면 함께)를 깔고 물 350ml와 양념장을 조금 풀어 7분 끓여요.",
+        "갈치와 채 썬 양파를 올리고 남은 양념장을 얹어 중불에서 국물을 끼얹으며 10분 조려요.",
+        "국물이 자작해지면 대파를 올려 한소끔 더 끓여 내요."
+      ],
+      tip: "갈치는 뒤적거리지 말고 숟가락으로 국물만 위에 끼얹어 가며 조려야 살이 그대로 살아 있어요."
+    },
+    {
+      id: "mandu-soup",
+      name: "10분 따끈 만두국",
+      emoji: "🥟",
+      cat: "soup",
+      time: 10,
+      level: "아주 쉬움",
+      servings: "1~2인분",
+      desc: "냉동만두만 꺼내면 10분 만에 완성되는 든든한 저녁 한 그릇",
+      main: ["냉동만두", "달걀", "대파"],
+      sub: ["떡", "김치"],
+      seasoning: "물 600ml, 국간장 1.5큰술, 참치액(또는 사골육수) 1큰술, 다진마늘 0.5큰술, 후추",
+      steps: [
+        "냄비에 물 600ml와 국간장·참치액·다진마늘을 넣고 끓여요(떡이 있으면 같이 넣어요).",
+        "물이 끓으면 냉동만두를 넣고 중불에서 5~6분 끓여 만두가 떠오르게 해요.",
+        "푼 달걀을 빙 둘러 붓고 송송 썬 대파와 후추를 뿌려 마무리해요."
+      ],
+      tip: "김치를 쫑쫑 썰어 넣으면 칼칼한 김치만두국으로 즐길 수 있어요."
+    }
+  ];
+
+  const STORAGE_SEL_PREFIX = "fridge_sel:";
+  const STORAGE_CUSTOM_KEY = "fridge_custom_items";
+  const STORAGE_FAV_PREFIX = "fridge_fav:";
+
+  let selected = new Set();
+  let customItems = [];
+  let favs = new Set();
+  let activeFilter = "all";
+  let openRecipeId = null;
+
+  function loadInitialState() {
+    try {
+      const rawCustom = localStorage.getItem(STORAGE_CUSTOM_KEY);
+      if (rawCustom) {
+        const parsed = JSON.parse(rawCustom);
+        if (Array.isArray(parsed)) customItems = parsed;
+      }
+    } catch (e) {}
+
+    let hasSavedSel = false;
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      if (k.startsWith(STORAGE_SEL_PREFIX)) {
+        hasSavedSel = true;
+        if (localStorage.getItem(k) === "1") {
+          selected.add(k.slice(STORAGE_SEL_PREFIX.length));
+        }
+      } else if (k.startsWith(STORAGE_FAV_PREFIX)) {
+        if (localStorage.getItem(k) === "1") {
+          favs.add(k.slice(STORAGE_FAV_PREFIX.length));
+        }
+      }
+    }
+
+    if (!hasSavedSel) {
+      DEFAULT_SELECTED.forEach(item => selected.add(item));
+    }
+  }
+
+  function setItemSelected(name, isSelected) {
+    if (isSelected) {
+      selected.add(name);
+      localStorage.setItem(STORAGE_SEL_PREFIX + name, "1");
+    } else {
+      selected.delete(name);
+      localStorage.setItem(STORAGE_SEL_PREFIX + name, "0");
+    }
+  }
+
+  function toggleFav(recipeId) {
+    const next = !favs.has(recipeId);
+    if (next) {
+      favs.add(recipeId);
+      localStorage.setItem(STORAGE_FAV_PREFIX + recipeId, "1");
+    } else {
+      favs.delete(recipeId);
+      localStorage.setItem(STORAGE_FAV_PREFIX + recipeId, "0");
+    }
+    return next;
+  }
+
+  function saveCustomItems() {
+    localStorage.setItem(STORAGE_CUSTOM_KEY, JSON.stringify(customItems));
+  }
+
+  function renderIngredients() {
+    const container = document.getElementById("ingredientCategories");
+    container.innerHTML = "";
+
+    if (customItems.length > 0) {
+      const block = document.createElement("div");
+      block.className = "cat-block";
+      const lbl = document.createElement("p");
+      lbl.className = "cat-label";
+      lbl.textContent = "내가 추가한 재료";
+      block.appendChild(lbl);
+
+      const wrap = document.createElement("div");
+      wrap.className = "chip-wrap";
+      customItems.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ing-chip" + (selected.has(item) ? " selected" : "");
+        btn.innerHTML = `<span>${escapeHtml(item)}</span><span class="remove-x" title="삭제">✕</span>`;
+        btn.addEventListener("click", (e) => {
+          if (e.target.classList.contains("remove-x")) {
+            customItems = customItems.filter(x => x !== item);
+            setItemSelected(item, false);
+            saveCustomItems();
+            renderAll();
+            return;
+          }
+          setItemSelected(item, !selected.has(item));
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+      block.appendChild(wrap);
+      container.appendChild(block);
+    }
+
+    CATEGORIES.forEach(cat => {
+      const block = document.createElement("div");
+      block.className = "cat-block";
+
+      const lbl = document.createElement("p");
+      lbl.className = "cat-label";
+      lbl.textContent = cat.label;
+      block.appendChild(lbl);
+
+      const wrap = document.createElement("div");
+      wrap.className = "chip-wrap";
+
+      cat.items.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "ing-chip" + (selected.has(item) ? " selected" : "");
+        btn.textContent = item;
+        btn.addEventListener("click", () => {
+          setItemSelected(item, !selected.has(item));
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+
+      block.appendChild(wrap);
+      container.appendChild(block);
+    });
+
+    document.getElementById("selectedCount").textContent = `${selected.size}개 선택`;
+  }
+
+  function matchesFilter(recipe) {
+    if (activeFilter === "all") return true;
+    if (activeFilter === "quick") return recipe.time <= 15;
+    if (activeFilter === "fav") return favs.has(recipe.id);
+    return recipe.cat === activeFilter;
+  }
+
+  function scoreRecipes() {
+    const ready = [];
+    const almost = [];
+
+    RECIPES.forEach(r => {
+      if (!matchesFilter(r)) return;
+      const missingMain = r.main.filter(m => !selected.has(m));
+      const haveMainCount = r.main.length - missingMain.length;
+      const haveSubCount = r.sub.filter(s => selected.has(s)).length;
+
+      if (missingMain.length === 0) {
+        ready.push({ recipe: r, missingMain, haveMainCount, haveSubCount });
+      } else if (missingMain.length === 1 && (haveMainCount > 0 || r.main.length === 1)) {
+        almost.push({ recipe: r, missingMain, haveMainCount, haveSubCount });
+      }
+    });
+
+    ready.sort((a, b) => (b.haveMainCount + b.haveSubCount) - (a.haveMainCount + a.haveSubCount) || a.recipe.time - b.recipe.time);
+    almost.sort((a, b) => (b.haveMainCount + b.haveSubCount) - (a.haveMainCount + a.haveSubCount) || a.recipe.time - b.recipe.time);
+
+    return { ready, almost };
+  }
+
+  function createRecipeCard(item) {
+    const r = item.recipe;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "recipe-card";
+
+    const isFav = favs.has(r.id);
+    const haveMain = r.main.filter(m => selected.has(m));
+
+    let tagsHtml = "";
+    if (item.missingMain.length === 0) {
+      tagsHtml += `<span class="tag tag-have">✓ 바로 가능 (${haveMain.join("·")})</span>`;
+    } else {
+      tagsHtml += `<span class="tag tag-miss">+ ${escapeHtml(item.missingMain[0])}만 있으면</span>`;
+    }
+    if (isFav) {
+      tagsHtml += `<span class="tag tag-fav">★ 찜한 메뉴</span>`;
+    }
+
+    btn.innerHTML = `
+      <div class="recipe-top">
+        <div class="recipe-name-row">
+          <span class="recipe-emoji">${r.emoji}</span>
+          <h3 class="recipe-name">${escapeHtml(r.name)}</h3>
+        </div>
+        <span class="recipe-meta">${r.time}분 · ${r.level}</span>
+      </div>
+      <p class="recipe-desc">${escapeHtml(r.desc)}</p>
+      <div class="recipe-tags">${tagsHtml}</div>
+    `;
+
+    btn.addEventListener("click", () => openModal(r.id));
+    return btn;
+  }
+
+  function renderResults() {
+    const container = document.getElementById("resultsContainer");
+    container.innerHTML = "";
+
+    if (activeFilter === "fav") {
+      const favList = RECIPES.filter(r => favs.has(r.id)).map(r => ({
+        recipe: r,
+        missingMain: r.main.filter(m => !selected.has(m))
+      }));
+      if (favList.length === 0) {
+        container.innerHTML = `<div class="empty-state">아직 찜한 메뉴가 없어요.<br>마음에 드는 레시피를 열어 <strong>★ 찜</strong>을 눌러 두세요.</div>`;
+        return;
+      }
+      const list = document.createElement("div");
+      list.className = "recipe-list";
+      favList.forEach(item => list.appendChild(createRecipeCard(item)));
+      container.appendChild(list);
+      return;
+    }
+
+    if (selected.size === 0) {
+      container.innerHTML = `<div class="empty-state">냉장고에 있는 재료를 하나 이상 눌러 보세요!<br>달걀·김치·두부만 골라도 바로 만들 메뉴가 나와요.</div>`;
+      return;
+    }
+
+    const { ready, almost } = scoreRecipes();
+
+    if (ready.length === 0 && almost.length === 0) {
+      container.innerHTML = `<div class="empty-state">선택한 재료와 필터에 딱 맞는 메뉴가 아직 없어요.<br>다른 재료를 더 선택하거나 필터를 <strong>전체</strong>로 바꿔 보세요.</div>`;
+      return;
+    }
+
+    if (ready.length > 0) {
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = `<h2 class="section-title">바로 만들 수 있어요 <span class="section-badge badge-green">${ready.length}</span></h2>`;
+      container.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "recipe-list";
+      ready.forEach(item => list.appendChild(createRecipeCard(item)));
+      container.appendChild(list);
+    }
+
+    if (almost.length > 0) {
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = `<h2 class="section-title">재료 1개만 더 있으면 돼요 <span class="section-badge badge-amber">${almost.length}</span></h2>`;
+      container.appendChild(head);
+
+      const list = document.createElement("div");
+      list.className = "recipe-list";
+      almost.slice(0, 8).forEach(item => list.appendChild(createRecipeCard(item)));
+      container.appendChild(list);
+    }
+  }
+
+  function openModal(recipeId) {
+    const r = RECIPES.find(x => x.id === recipeId);
+    if (!r) return;
+    openRecipeId = recipeId;
+
+    document.getElementById("modalEmoji").textContent = r.emoji;
+    document.getElementById("modalTitle").textContent = r.name;
+    updateModalFavButton();
+
+    const allIngs = [...r.main, ...r.sub];
+    const ingHtml = allIngs.map(ing => {
+      const has = selected.has(ing);
+      const isMain = r.main.includes(ing);
+      return `<span class="ing-badge ${has ? "ok" : "need"}">${has ? "✓ " : ""}${escapeHtml(ing)}${!has && isMain ? " (필수)" : ""}</span>`;
+    }).join("");
+
+    const stepsHtml = r.steps.map((s, idx) => `
+      <li class="step-item">
+        <span class="step-num">${idx + 1}</span>
+        <span>${escapeHtml(s)}</span>
+      </li>
+    `).join("");
+
+    document.getElementById("modalBody").innerHTML = `
+      <div class="meta-bar">
+        <span class="meta-pill">⏱ ${r.time}분</span>
+        <span class="meta-pill">👩‍🍳 ${r.level}</span>
+        <span class="meta-pill">🍽 ${r.servings}</span>
+      </div>
+
+      <h3 class="sub-h">재료 확인</h3>
+      <div class="ing-grid">${ingHtml}</div>
+
+      <h3 class="sub-h">기본 양념</h3>
+      <div class="seasoning-box">${escapeHtml(r.seasoning)}</div>
+
+      <h3 class="sub-h">간단 레시피</h3>
+      <ol class="step-list">${stepsHtml}</ol>
+
+      <div class="tip-box"><strong>💡 한 줄 팁:</strong> ${escapeHtml(r.tip)}</div>
+    `;
+
+    document.getElementById("recipeModal").classList.add("open");
+  }
+
+  function updateModalFavButton() {
+    const btn = document.getElementById("modalFavBtn");
+    const isFav = openRecipeId && favs.has(openRecipeId);
+    btn.textContent = isFav ? "★ 찜됨" : "☆ 찜";
+    btn.classList.toggle("fav-on", Boolean(isFav));
+  }
+
+  function closeModal() {
+    document.getElementById("recipeModal").classList.remove("open");
+    openRecipeId = null;
+  }
+
+  function renderAll() {
+    renderIngredients();
+    renderResults();
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  document.getElementById("customForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("customInput");
+    const val = input.value.trim();
+    if (!val) return;
+    const existsInBuiltIn = CATEGORIES.some(c => c.items.includes(val));
+    if (!existsInBuiltIn && !customItems.includes(val)) {
+      customItems.push(val);
+      saveCustomItems();
+    }
+    setItemSelected(val, true);
+    input.value = "";
+    renderAll();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    selected.forEach(item => {
+      localStorage.setItem(STORAGE_SEL_PREFIX + item, "0");
+    });
+    selected.clear();
+    renderAll();
+  });
+
+  document.getElementById("filterStrip").addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-tab");
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll(".filter-tab").forEach(el => {
+      el.classList.toggle("active", el === btn);
+    });
+    renderResults();
+  });
+
+  document.getElementById("modalFavBtn").addEventListener("click", () => {
+    if (!openRecipeId) return;
+    toggleFav(openRecipeId);
+    updateModalFavButton();
+    renderResults();
+  });
+
+  document.getElementById("modalCloseBtn").addEventListener("click", closeModal);
+  document.getElementById("recipeModal").addEventListener("click", (e) => {
+    if (e.target.id === "recipeModal") closeModal();
+  });
+
+  loadInitialState();
+  renderAll();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
+})();
+</script>
 </body>
 </html>

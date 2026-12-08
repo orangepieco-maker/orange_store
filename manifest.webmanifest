@@ -1,15 +1,25 @@
 {
-  "name": "냉장고 한 끼 - 오늘 뭐 먹지?",
-  "short_name": "냉장고 한 끼",
-  "description": "냉장고 속 재료로 오늘 저녁 메뉴와 간단한 레시피를 추천받아 보세요.",
-  "lang": "ko-KR",
+  "name": "냉장고 저녁 메뉴",
+  "short_name": "냉장고 저녁",
+  "description": "냉장고·냉동실 재료로 저녁 메뉴와 간단 레시피를 바로 추천해 주는 앱",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "background_color": "#f6f4ee",
-  "theme_color": "#f6f4ee",
+  "orientation": "portrait",
+  "background_color": "#FAF6F0",
+  "theme_color": "#D95338",
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
